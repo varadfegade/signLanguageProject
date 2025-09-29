@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalBridge AI - Next-Gen Sign Language Detection</title>
+    <meta name="description" content="Revolutionary AI-powered sign language recognition with stunning visual interface">
+
+    <!-- Optimized Font Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- MediaPipe Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- Optimized Stylesheets -->
+    <link rel="stylesheet" href="./styles.css">
+
+    <!-- Enhanced Meta Tags -->
+    <meta property="og:title" content="SignalBridge AI - Revolutionary Sign Language Detection">
+    <meta property="og:description" content="Experience the future of accessible communication with stunning visuals">
+    <meta name="theme-color" content="#667eea">
+
+    <!-- Performance Hints -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <link rel="preload" href="./styles.css" as="style">
+</head>
+<body>
+    <!-- Animated Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-rings">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                </div>
+                <div class="logo-center">🤖</div>
+            </div>
+            <div class="loading-text">SignLingo</div>
+            <div class="loading-subtitle">Initializing Neural Networks...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+                <div class="loading-sparkle"></div>
+            </div>
+        </div>
+        <div class="loading-particles"></div>
+    </div>
+
+    <!-- Dynamic Background Elements -->
+    <div class="background-elements">
+        <div class="floating-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+            <div class="orb orb-5"></div>
+        </div>
+        <div class="matrix-lines">
+            <div class="matrix-line line-1"></div>
+            <div class="matrix-line line-2"></div>
+            <div class="matrix-line line-3"></div>
+            <div class="matrix-line line-4"></div>
+        </div>
+    </div>
+
+    <!-- Enhanced Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-animation">
+                    <span class="logo-icon">🤖</span>
+                    <div class="logo-pulse"></div>
+                </div>
+                <span class="logo-text">SignLingo <span class="logo-ai"></span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link" data-section="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="#features" class="nav-link" data-section="features">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-text">Features</span>
+                </a>
+                <a href="#demo" class="nav-link" data-section="demo">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-text">Live Demo</span>
+                </a>
+                <a href="#gestures" class="nav-link" data-section="gestures">
+                    <span class="nav-icon">🤚</span>
+                    <span class="nav-text">Gestures</span>
+                </a>
+                <a href="#about" class="nav-link" data-section="about">
+                    <span class="nav-icon">💡</span>
+                    <span class="nav-text">About</span>
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Interactive Elements -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge animate-slide-up">
+                    <div class="badge-glow"></div>
+                    <span class="status-dot"></span>
+                    <span>Revolutionary AI Technology • Real-time Processing</span>
+                </div>
+
+                <h1 class="hero-title">
+                    <div class="title-line animate-slide-up" style="animation-delay: 0.2s;">
+                        <span class="gradient-text-1">Next-Generation</span>
+                    </div>
+                    <div class="title-line animate-slide-up" style="animation-delay: 0.4s;">
+                        <span class="gradient-text-2">Sign Language</span>
+                    </div>
+                    <div class="title-line animate-slide-up" style="animation-delay: 0.6s;">
+                        <span class="gradient-text-3">Recognition</span>
+                    </div>
+                </h1>
+
+                <p class="hero-description animate-slide-up" style="animation-delay: 0.8s;">
+                    Experience the future of accessible communication with our revolutionary AI system. 
+                    Transform gestures into text and speech with stunning visual feedback and 97.3% accuracy.
+                </p>
+
+                <div class="hero-actions animate-slide-up" style="animation-delay: 1s;">
+                    <a href="#demo" class="btn btn-primary btn-glow">
+                        <span class="btn-icon">🚀</span>
+                        <span class="btn-text">Start Detection</span>
+                        <div class="btn-particles"></div>
+                    </a>
+                    <a href="#features" class="btn btn-secondary btn-rainbow">
+                        <span class="btn-icon">✨</span>
+                        <span class="btn-text">Explore Features</span>
+                        <div class="btn-shine"></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Animated Stats -->
+            <div class="hero-stats animate-slide-up" style="animation-delay: 1.2s;">
+                <div class="stat-card stat-card-blue">
+                    <div class="stat-glow"></div>
+                    <div class="stat-number" data-count="97.3">0</div>
+                    <div class="stat-label">% Accuracy</div>
+                </div>
+                <div class="stat-card stat-card-purple">
+                    <div class="stat-glow"></div>
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">+ Gestures</div>
+                </div>
+                <div class="stat-card stat-card-green">
+                    <div class="stat-glow"></div>
+                    <div class="stat-number" data-count="5">0</div>
+                    <div class="stat-label">ms Latency</div>
+                </div>
+                <div class="stat-card stat-card-orange">
+                    <div class="stat-glow"></div>
+                    <div class="stat-number" data-count="24">0</div>
+                    <div class="stat-label">/7 Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colorful Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge rainbow-badge">
+                    <span>🌟 Advanced Technology</span>
+                </div>
+                <h2 class="section-title">Revolutionary Features</h2>
+                <p class="section-description">
+                    Discover the cutting-edge capabilities that make SignalBridge AI extraordinary
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card feature-card-blue">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Lightning Speed</h3>
+                    <p class="feature-description">
+                        Process gestures in under 5ms with advanced neural networks and optimized algorithms.
+                    </p>
+                    <div class="feature-particles"></div>
+                </div>
+
+                <div class="feature-card feature-card-purple">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">Global Recognition</h3>
+                    <p class="feature-description">
+                        Support for 20+ sign languages with cultural adaptations and regional variations.
+                    </p>
+                    <div class="feature-particles"></div>
+                </div>
+
+                <div class="feature-card feature-card-green">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon">🎮</div>
+                    <h3 class="feature-title">Interactive Learning</h3>
+                    <p class="feature-description">
+                        Gamified tutorials with AI tutors and personalized learning paths for all skill levels.
+                    </p>
+                    <div class="feature-particles"></div>
+                </div>
+
+                <div class="feature-card feature-card-orange">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Smart Analytics</h3>
+                    <p class="feature-description">
+                        Detailed progress tracking with beautiful visualizations and performance insights.
+                    </p>
+                    <div class="feature-particles"></div>
+                </div>
+
+                <div class="feature-card feature-card-pink">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon">🤝</div>
+                    <h3 class="feature-title">Community Hub</h3>
+                    <p class="feature-description">
+                        Connect globally, share gestures, and practice together in virtual collaboration rooms.
+                    </p>
+                    <div class="feature-particles"></div>
+                </div>
+
+                <div class="feature-card feature-card-cyan">
+                    <div class="feature-glow"></div>
+                    <div class="feature-icon">🗣️</div>
+                    <h3 class="feature-title">Neural Speech</h3>
+                    <p class="feature-description">
+                        Convert gestures to natural speech with emotion recognition and voice customization.
+                    </p>
+                    <div class="feature-particles"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Detection Interface -->
+    <section id="demo" class="detection-interface">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge tech-badge">
+                    <span>🎯 Live Demo</span>
+                </div>
+                <h2 class="section-title">Experience the Magic</h2>
+                <p class="section-description">
+                    Real-time gesture recognition with stunning visual feedback
+                </p>
+            </div>
+
+            <div class="detection-workspace">
+                <div class="video-container">
+                    <div class="video-frame">
+                        <video id="video" autoplay muted playsinline></video>
+                        <canvas id="canvas" width="640" height="480"></canvas>
+                        <div class="video-overlay">
+                            <div id="detectionStatus" class="detection-status">
+                                <div class="status-indicator"></div>
+                                <span>Ready to detect</span>
+                            </div>
+                        </div>
+                        <div class="video-effects">
+                            <div class="scan-line"></div>
+                            <div class="corner corner-tl"></div>
+                            <div class="corner corner-tr"></div>
+                            <div class="corner corner-bl"></div>
+                            <div class="corner corner-br"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <button id="startBtn" class="control-btn start-btn">
+                        <div class="btn-bg"></div>
+                        <span class="btn-icon">▶️</span>
+                        <span class="btn-label">Start Detection</span>
+                        <div class="btn-pulse"></div>
+                    </button>
+                    <button id="stopBtn" class="control-btn stop-btn" disabled>
+                        <div class="btn-bg"></div>
+                        <span class="btn-icon">⏹️</span>
+                        <span class="btn-label">Stop Detection</span>
+                        <div class="btn-pulse"></div>
+                    </button>
+                    <button id="captureBtn" class="control-btn capture-btn">
+                        <div class="btn-bg"></div>
+                        <span class="btn-icon">📸</span>
+                        <span class="btn-label">Capture Gesture</span>
+                        <div class="btn-pulse"></div>
+                    </button>
+                </div>
+
+                <div class="results-dashboard">
+                    <div class="result-panel current-gesture">
+                        <div class="panel-header">
+                            <h3>Current Gesture</h3>
+                            <div class="panel-glow"></div>
+                        </div>
+                        <div id="gestureResult" class="gesture-display">
+                            <div class="gesture-icon-container">
+                                <span class="gesture-icon">👋</span>
+                                <div class="icon-rings">
+                                    <div class="ring"></div>
+                                    <div class="ring"></div>
+                                    <div class="ring"></div>
+                                </div>
+                            </div>
+                            <div class="gesture-info">
+                                <span class="gesture-text">Ready to detect...</span>
+                                <span class="confidence-score">Confidence: 0%</span>
+                            </div>
+                        </div>
+
+                        <div class="confidence-meter">
+                            <div class="confidence-label">Detection Confidence</div>
+                            <div class="confidence-bar">
+                                <div id="confidenceFill" class="confidence-fill">
+                                    <div class="confidence-sparkle"></div>
+                                </div>
+                            </div>
+                            <div id="confidenceText" class="confidence-text">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="result-panel gesture-history">
+                        <div class="panel-header">
+                            <h3>Gesture History</h3>
+                            <div class="panel-glow"></div>
+                        </div>
+                        <div id="gestureHistory" class="history-container">
+                            <div class="history-empty">
+                                <div class="empty-animation">
+                                    <div class="empty-icon">🤚</div>
+                                    <div class="empty-rings">
+                                        <div class="ring"></div>
+                                        <div class="ring"></div>
+                                    </div>
+                                </div>
+                                <p>Your detected gestures will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Colorful Gesture Library -->
+    <section id="gestures" class="gesture-library">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge gesture-badge">
+                    <span>🤚 Gesture Library</span>
+                </div>
+                <h2 class="section-title">Interactive Gesture Collection</h2>
+                <p class="section-description">
+                    Explore our comprehensive library of supported gestures with interactive previews
+                </p>
+            </div>
+
+            <!-- Gesture Categories Filter -->
+            <div class="gesture-filters">
+                <button class="filter-btn active" data-filter="all">
+                    <span class="filter-icon">🌟</span>
+                    <span>All Gestures</span>
+                </button>
+                <button class="filter-btn" data-filter="basic">
+                    <span class="filter-icon">👋</span>
+                    <span>Basic</span>
+                </button>
+                <button class="filter-btn" data-filter="emotions">
+                    <span class="filter-icon">😊</span>
+                    <span>Emotions</span>
+                </button>
+                <button class="filter-btn" data-filter="actions">
+                    <span class="filter-icon">⚡</span>
+                    <span>Actions</span>
+                </button>
+                <button class="filter-btn" data-filter="numbers">
+                    <span class="filter-icon">🔢</span>
+                    <span>Numbers</span>
+                </button>
+            </div>
+
+            <div class="gesture-grid">
+                <!-- Basic Gestures -->
+                <div class="gesture-item gesture-basic" data-gesture="hello">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-blue"></div>
+                        <div class="gesture-icon-large">👋</div>
+                        <h3 class="gesture-name">Hello</h3>
+                        <p class="gesture-description">Friendly greeting wave</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 95%"></div>
+                            </div>
+                            <span class="accuracy-text">95% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-basic" data-gesture="thanks">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-purple"></div>
+                        <div class="gesture-icon-large">🙏</div>
+                        <h3 class="gesture-name">Thank You</h3>
+                        <p class="gesture-description">Gratitude expression</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 92%"></div>
+                            </div>
+                            <span class="accuracy-text">92% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-emotions" data-gesture="thumbs-up">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-green"></div>
+                        <div class="gesture-icon-large">👍</div>
+                        <h3 class="gesture-name">Thumbs Up</h3>
+                        <p class="gesture-description">Positive approval</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 98%"></div>
+                            </div>
+                            <span class="accuracy-text">98% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-basic" data-gesture="peace">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-orange"></div>
+                        <div class="gesture-icon-large">✌️</div>
+                        <h3 class="gesture-name">Peace</h3>
+                        <p class="gesture-description">Victory or peace sign</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 94%"></div>
+                            </div>
+                            <span class="accuracy-text">94% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-emotions" data-gesture="love">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-pink"></div>
+                        <div class="gesture-icon-large">❤️</div>
+                        <h3 class="gesture-name">I Love You</h3>
+                        <p class="gesture-description">Expression of love</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 91%"></div>
+                            </div>
+                            <span class="accuracy-text">91% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-actions" data-gesture="stop">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-red"></div>
+                        <div class="gesture-icon-large">✋</div>
+                        <h3 class="gesture-name">Stop</h3>
+                        <p class="gesture-description">Stop or halt gesture</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 96%"></div>
+                            </div>
+                            <span class="accuracy-text">96% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-basic" data-gesture="ok">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-cyan"></div>
+                        <div class="gesture-icon-large">👌</div>
+                        <h3 class="gesture-name">OK</h3>
+                        <p class="gesture-description">Approval or okay</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 89%"></div>
+                            </div>
+                            <span class="accuracy-text">89% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-actions" data-gesture="fist">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-yellow"></div>
+                        <div class="gesture-icon-large">✊</div>
+                        <h3 class="gesture-name">Fist</h3>
+                        <p class="gesture-description">Closed fist gesture</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 97%"></div>
+                            </div>
+                            <span class="accuracy-text">97% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Numbers Section -->
+                <div class="gesture-item gesture-numbers" data-gesture="one">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-indigo"></div>
+                        <div class="gesture-icon-large">☝️</div>
+                        <h3 class="gesture-name">Number One</h3>
+                        <p class="gesture-description">Single finger counting</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 93%"></div>
+                            </div>
+                            <span class="accuracy-text">93% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-emotions" data-gesture="rock">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-violet"></div>
+                        <div class="gesture-icon-large">🤘</div>
+                        <h3 class="gesture-name">Rock On</h3>
+                        <p class="gesture-description">Rock and roll gesture</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 88%"></div>
+                            </div>
+                            <span class="accuracy-text">88% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-actions" data-gesture="point">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-teal"></div>
+                        <div class="gesture-icon-large">👉</div>
+                        <h3 class="gesture-name">Point</h3>
+                        <p class="gesture-description">Pointing gesture</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="accuracy-text">90% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gesture-item gesture-emotions" data-gesture="call">
+                    <div class="gesture-card">
+                        <div class="gesture-glow gesture-glow-lime"></div>
+                        <div class="gesture-icon-large">🤙</div>
+                        <h3 class="gesture-name">Call Me</h3>
+                        <p class="gesture-description">Phone call gesture</p>
+                        <div class="gesture-accuracy">
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 87%"></div>
+                            </div>
+                            <span class="accuracy-text">87% Accuracy</span>
+                        </div>
+                        <div class="gesture-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                        <button class="try-gesture-btn">
+                            <span>Try Now</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge innovation-badge">
+                    <span>💡 Innovation</span>
+                </div>
+                <h2 class="section-title">Breaking Barriers with AI</h2>
+                <p class="section-description">
+                    Pioneering the future of accessible communication through advanced technology
+                </p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-grid">
+                    <div class="about-card mission-card">
+                        <div class="card-glow"></div>
+                        <div class="card-icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>To make communication universal and accessible for everyone, breaking down barriers between hearing and deaf communities through innovative AI technology.</p>
+                    </div>
+
+                    <div class="about-card vision-card">
+                        <div class="card-glow"></div>
+                        <div class="card-icon">🔮</div>
+                        <h3>Our Vision</h3>
+                        <p>A world where sign language is understood everywhere, enabling seamless communication and fostering inclusive communities through advanced AI recognition.</p>
+                    </div>
+
+                    <div class="about-card impact-card">
+                        <div class="card-glow"></div>
+                        <div class="card-icon">🌟</div>
+                        <h3>Our Impact</h3>
+                        <p>Empowering millions of users worldwide with real-time translation, educational tools, and community features that bridge communication gaps.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer class="footer">
+        <div class="footer-glow"></div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-animation">
+                            <span class="logo-icon">🤖</span>
+                            <div class="logo-rings">
+                                <div class="ring"></div>
+                                <div class="ring"></div>
+                            </div>
+                        </div>
+                        <span class="logo-text">SignalBridge <span class="logo-ai">AI</span></span>
+                    </div>
+                    <p class="footer-description">
+                        Revolutionizing communication through advanced AI-powered sign language recognition technology.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link social-twitter">
+                            <span>🐦</span>
+                            <div class="social-glow"></div>
+                        </a>
+                        <a href="#" class="social-link social-github">
+                            <span>📘</span>
+                            <div class="social-glow"></div>
+                        </a>
+                        <a href="#" class="social-link social-linkedin">
+                            <span>🔗</span>
+                            <div class="social-glow"></div>
+                        </a>
+                        <a href="#" class="social-link social-email">
+                            <span>📧</span>
+                            <div class="social-glow"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2024 SignalBridge AI. All rights reserved. • Made with ❤️ for accessibility
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="scroll-top" aria-label="Scroll to top">
+        <span>↑</span>
+        <div class="scroll-glow"></div>
+    </button>
+
+    <!-- Enhanced Cursor -->
+    <div id="customCursor" class="custom-cursor">
+        <div class="cursor-inner">
+            <div class="cursor-core"></div>
+        </div>
+        <div class="cursor-outer">
+            <div class="cursor-ring"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

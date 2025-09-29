@@ -1,0 +1,26 @@
+{
+  "name": "signalbridge-ai",
+  "version": "1.0.0",
+  "description": "Advanced Sign Language Detection with Voice Commands & AI Chatbot",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server . -p 8080 -o",
+    "dev": "python -m http.server 8000",
+    "deploy": "echo 'Ready for deployment'"
+  },
+  "keywords": [
+    "sign-language",
+    "ai",
+    "voice-commands",
+    "chatbot",
+    "accessibility",
+    "mediapipe",
+    "gesture-recognition"
+  ],
+  "author": "SignalBridge AI Team",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
